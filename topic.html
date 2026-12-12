@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3efe8">
+<title>প্রস্তুতি</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100dvh;display:grid;place-items:center;background:#f3efe8;color:#35342f;font-family:'Hind Siliguri','Noto Sans Bengali',Nikosh,system-ui,sans-serif;text-align:center;padding:1.5rem}
+@media(prefers-color-scheme:dark){body{background:#1c1d1f;color:#d2d1cb}}
+a{color:inherit;font-weight:600}
+</style>
+</head>
+<body>
+<p id="m">লোড হচ্ছে…</p>
+<script>
+/* ইম্পোর্ট করা টপিকের পেজ: ফোনে জমা থাকা HTML এনে এখানেই চালু করে (topic.html?id=…) */
+(async()=>{
+  const m=document.getElementById('m');
+  try{
+    const id=new URLSearchParams(location.search).get('id');
+    if(!id)throw 0;
+    const db=await new Promise((ok,no)=>{const r=indexedDB.open('prostuti',1);r.onupgradeneeded=()=>r.result.createObjectStore('topics',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+    const rec=await new Promise((ok,no)=>{const q=db.transaction('topics').objectStore('topics').get(id);q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+    if(!rec||!rec.html)throw 0;
+    document.open();document.write(rec.html);document.close();
+  }catch(e){
+    m.innerHTML='টপিকটি পাওয়া যায়নি।<br><a href="index.html">সব অনুশীলনে ফিরুন</a>';
+  }
+})();
+</script>
+</body>
+</html>
