@@ -13,24 +13,25 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3efe8;--card:#fdfcf8;--ink:#35342f;--mut:#7d7a70;--line:#e8e3d8;--trk:#e6e1d6;--fill:#5b9577;--rd:#b24a3c;--sh:0 2px 10px rgba(70,60,40,.08)}
-@media(prefers-color-scheme:dark){:root{--bg:#1c1d1f;--card:#26282b;--ink:#d2d1cb;--mut:#8e8f8a;--line:#34373a;--trk:#35383b;--fill:#5f9a7c;--rd:#e09a8e;--sh:0 2px 12px rgba(0,0,0,.35)}}
+:root{--bg:#f3efe8;--card:#fdfcf8;--ink:#35342f;--mut:#7d7a70;--line:#e8e3d8;--trk:#e6e1d6;--fill:#5b9577;--rd:#b24a3c;--rbg:#f6e1dc;--pb:#3d7a58;--pt:#fff;--sh:0 2px 10px rgba(70,60,40,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#1c1d1f;--card:#26282b;--ink:#d2d1cb;--mut:#8e8f8a;--line:#34373a;--trk:#35383b;--fill:#5f9a7c;--rd:#e09a8e;--rbg:#3e2a27;--pb:#5f9a7c;--pt:#10201a;--sh:0 2px 12px rgba(0,0,0,.35)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{font-size:17px;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri','Noto Sans Bengali',Nikosh,system-ui,sans-serif;line-height:1.65}
 main{max-width:34rem;margin:0 auto;padding:calc(1.6rem + env(safe-area-inset-top)) 1.1rem calc(1.6rem + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 h1{margin:0;font-size:1.75rem;line-height:1.3;font-weight:700}
 .sub{margin:.15rem 0 1.4rem;color:var(--mut);font-size:.95rem}
 .list{display:grid;gap:.9rem}
 .card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:1rem;padding:1rem 1.1rem 1rem 1rem;background:var(--card);border-radius:1.4rem;box-shadow:var(--sh);color:inherit;text-decoration:none;min-height:44px}
-.card:active{transform:scale(.98)}
-.card:focus-visible{outline:2px solid var(--fill);outline-offset:3px}
+a.card:active{transform:scale(.98)}
+.card:focus-visible,.btn:focus-visible{outline:2px solid var(--fill);outline-offset:3px}
 .tile{width:3.7rem;height:3.7rem;border-radius:1.1rem;background:var(--t);color:var(--c);display:grid;place-items:center;flex:none}
 .tile svg{width:2rem;height:2rem}
 .tile .aa{font-size:1.55rem;font-weight:700;letter-spacing:-.02em;line-height:1}
 .tile .qq{font-size:3rem;font-weight:700;line-height:1;height:1.5rem;overflow:visible;margin-top:.35rem}
 .tx{min-width:0}
-h2{margin:0;font-size:1.15rem;line-height:1.4;font-weight:600}
+h2{margin:0;font-size:1.15rem;line-height:1.4;font-weight:600;overflow-wrap:anywhere}
 h2 small{display:block;font-size:.9rem;font-weight:500;color:var(--mut);line-height:1.4}
 .mm{margin:.1rem 0 0;color:var(--mut);font-size:.9rem}
 .bar{height:.5rem;background:var(--trk);border-radius:9px;overflow:hidden;margin:.65rem 0 .35rem}
@@ -42,12 +43,37 @@ h2 small{display:block;font-size:.9rem;font-weight:500;color:var(--mut);line-hei
 .k-i{--c:#3f6f9b;--t:#e6edf5}
 .k-b{--c:#b24a3c;--t:#f6e1dc}
 .k-w{--c:#a47b0f;--t:#f3e9c9}
+.k-x{--c:#7a5a9b;--t:#ece4f4}
+.k-y{--c:#2f8a8a;--t:#dcf0ef}
 @media(prefers-color-scheme:dark){
 .k-v{--c:#8fc4a4;--t:#25382d}
 .k-i{--c:#8fb4d8;--t:#2a3340}
 .k-b{--c:#e09a8e;--t:#3e2a27}
-.k-w{--c:#d8b256;--t:#3a3322}}
+.k-w{--c:#d8b256;--t:#3a3322}
+.k-x{--c:#c3a6e0;--t:#33293d}
+.k-y{--c:#7fcfcf;--t:#1f3837}}
+
+/* নতুন টপিক / ব্যাকআপ অংশ */
+.sec{margin-top:1.9rem}
+.sec h3{margin:0 0 .2rem;font-size:1.15rem;font-weight:700}
+.sec p{margin:0 0 .8rem;color:var(--mut);font-size:.92rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.7rem}
+.row.one{grid-template-columns:1fr}
+.btn{min-height:48px;padding:.45rem .9rem;border-radius:1rem;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.97rem;line-height:1.35;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.p{background:var(--pb);color:var(--pt);border-color:transparent}
+.btn.d{color:var(--rd);background:var(--rbg);border-color:transparent}
+.btn[hidden]{display:none}
+textarea{width:100%;min-height:6.5rem;margin:0 0 .7rem;padding:.7rem .8rem;border-radius:1rem;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;resize:vertical}
+textarea::placeholder{color:var(--mut)}
+hr{border:0;border-top:1px solid var(--line);margin:1.1rem 0}
+.mg{display:flex;gap:.6rem;margin:.55rem 0 0}
+.mg .btn{flex:1;min-height:42px;font-size:.9rem}
+.msg{margin:.3rem 0 0;min-height:1.6rem;font-size:.92rem;color:var(--mut);white-space:pre-line}
+.msg.ok{color:var(--pb)}
+.msg.er{color:var(--rd)}
 .note{margin:1.6rem .3rem 0;color:var(--mut);font-size:.85rem;text-align:center}
+@media(prefers-color-scheme:dark){.msg.ok{color:#8fc4a4}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -56,28 +82,206 @@ h2 small{display:block;font-size:.9rem;font-weight:500;color:var(--mut);line-hei
   <h1>আমার প্রস্তুতি</h1>
   <p class="sub" id="sub"></p>
   <div class="list" id="list"></div>
-  <p class="note">অগ্রগতি এই ফোনেই সংরক্ষিত থাকে। ব্রাউজারের ডেটা মুছলে অগ্রগতিও মুছে যাবে।</p>
+
+  <section class="sec" aria-labelledby="h-add">
+    <h3 id="h-add">নতুন টপিক যোগ করুন</h3>
+    <p>প্রশ্ন-ফাইল (.html) বেছে নিলেই অ্যাপের ভেতরে নতুন অনুশীলন তৈরি হয়ে যাবে। একসাথে একাধিক ফাইলও নেওয়া যায়।</p>
+    <div class="row one"><button class="btn p" id="add">＋ HTML ফাইল যোগ করুন</button></div>
+    <div class="row one"><button class="btn" id="mng" hidden>যোগ করা টপিক মুছতে চাইলে এখানে চাপুন</button></div>
+    <p class="msg" id="msg-add" role="status" aria-live="polite"></p>
+    <input type="file" id="f-add" accept=".html,.htm,text/html" multiple hidden>
+  </section>
+
+  <section class="sec" aria-labelledby="h-bk">
+    <h3 id="h-bk">ব্যাকআপ ও রিস্টোর</h3>
+    <p>ফোন বদলানোর আগে বা অ্যাপ আনইনস্টল করার আগে ব্যাকআপ নিন। নতুন ফোনে অ্যাপ চালু করে এখানে রিস্টোর করলে অগ্রগতি, ভুলের খাতা, ★ আর যোগ করা সব টপিক ফিরে আসবে।</p>
+    <div class="row">
+      <button class="btn p" id="b-copy">ব্যাকআপ কপি করুন</button>
+      <button class="btn" id="b-file">ফাইলে সেভ করুন</button>
+    </div>
+    <p class="msg" id="msg-bk" role="status" aria-live="polite"></p>
+    <textarea id="r-text" placeholder="রিস্টোর করতে ব্যাকআপ লেখা এখানে পেস্ট করুন…" aria-label="ব্যাকআপ লেখা পেস্ট করুন"></textarea>
+    <div class="row">
+      <button class="btn p" id="r-paste">পেস্ট করা লেখা থেকে রিস্টোর</button>
+      <button class="btn" id="r-file">ফাইল থেকে রিস্টোর</button>
+    </div>
+    <input type="file" id="f-rest" accept=".json,.txt,application/json,text/plain" hidden>
+    <p class="msg" id="msg-rs" role="status" aria-live="polite"></p>
+    <hr>
+    <p>সব অগ্রগতি, ভুল ও ★ প্রশ্ন এবং যোগ করা সব টপিক স্থায়ীভাবে মুছে ফেলা হবে।</p>
+    <div class="row one"><button class="btn d" id="reset">সব ডেটা রিসেট করুন</button></div>
+  </section>
+
+  <p class="note">অগ্রগতি এই ফোনেই সংরক্ষিত থাকে। ব্রাউজারের ডেটা মুছলে অগ্রগতিও মুছে যাবে — তাই মাঝে মাঝে ব্যাকআপ নিন।</p>
 </main>
 <script>
-/* নতুন অনুশীলন যোগ করতে এই তালিকায় একটি লাইন বাড়ান। key = ওই পেজের localStorage কী, n = মোট প্রশ্ন */
+/* বিল্ট-ইন টপিক। key = ওই পেজের localStorage কী, n = মোট প্রশ্ন।
+   নতুন টপিক এখন অ্যাপের ভেতর থেকেই যোগ করা যায়; এই তালিকা বদলানোর দরকার নেই। */
 const TOPICS=[
  {href:'vocab.html',key:'ws1',n:850,cls:'k-v',title:'Word Smart 1<small>Vocabulary Preparation</small>',icon:'<span class="aa">Aa</span>'},
  {href:'international.html',key:'intl1',n:1069,cls:'k-i',title:'আন্তর্জাতিক বিষয় প্রস্তুতি',icon:'<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="4.6" ry="11"/><path d="M5 16h22M7 10h18M7 22h18"/></svg>'},
  {href:'bangladesh.html',key:'natl1',n:577,cls:'k-b',title:'বাংলাদেশ বিষয় প্রস্তুতি',icon:'<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3.5" y="7.5" width="25" height="17" rx="2.6" fill="#1f7a5c"/><circle cx="14.2" cy="16" r="4.8" fill="#d9423b"/></svg>'},
  {href:'idioms.html',key:'bagdhara1',n:408,cls:'k-w',title:'বাগধারা প্রস্তুতি',icon:'<span class="qq" aria-hidden="true">“</span>'}
 ];
+const DOC_ICON='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.5h11l6 6V27.5H8z"/><path d="M19 4.5v6h6M12 16h9M12 20.5h9"/></svg>';
+const EXTRA_CLS=['k-x','k-y','k-i','k-v','k-b','k-w'];
 const PER=50;
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
-function stat(t){let m=0,w=0;try{const x=JSON.parse(localStorage.getItem(t.key)||'{}'),s=(x&&x.st)||{};for(let i=0;i<t.n;i++){if(s[i]==1||s[i]==2){m++;if(s[i]==2)w++}}}catch(e){}return{m,w}}
-function render(){
-  let total=0;
-  document.getElementById('list').innerHTML=TOPICS.map(t=>{
-    total+=t.n;const s=stat(t),sets=Math.ceil(t.n/PER),p=Math.round(s.m/t.n*100);
-    return `<a class="card ${t.cls}" href="${t.href}"><div class="tile">${t.icon}</div><div class="tx"><h2>${t.title}</h2><p class="mm">${bn(t.n)}টি প্রশ্ন · ${bn(sets)}টি সেট</p><div class="bar"><i style="width:${p}%"></i></div><div class="ft"><span>${s.m?bn(s.m)+' / '+bn(t.n)+' অনুশীলিত':'শুরু হয়নি'}</span>${s.w?`<u>✗ ${bn(s.w)}</u>`:''}</div></div><span class="go" aria-hidden="true">›</span></a>`
-  }).join('');
-  document.getElementById('sub').textContent=bn(TOPICS.length)+'টি অনুশীলন · '+bn(total)+'টি প্রশ্ন';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+const META_KEY='pr_meta';
+
+/* ---------- ফোনের ভেতরের সংরক্ষণ (IndexedDB) ---------- */
+const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('prostuti',1);r.onupgradeneeded=()=>r.result.createObjectStore('topics',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function dbDo(mode,fn){const db=await openDB();return new Promise((ok,no)=>{const t=db.transaction('topics',mode);const q=fn(t.objectStore('topics'));t.oncomplete=()=>{db.close();ok(q&&q.result)};t.onerror=t.onabort=()=>{db.close();no(t.error)}})}
+const dbAll=()=>dbDo('readonly',s=>s.getAll());
+const dbPut=r=>dbDo('readwrite',s=>s.put(r));
+const dbDel=id=>dbDo('readwrite',s=>s.delete(id));
+const dbClear=()=>dbDo('readwrite',s=>s.clear());
+
+let extra=[],manage=false;
+
+/* ---------- অগ্রগতি গণনা ---------- */
+function stat(key,n){let m=0,w=0;try{const x=JSON.parse(localStorage.getItem(key)||'{}'),s=(x&&x.st)||{};for(let i=0;i<n;i++){if(s[i]==1||s[i]==2){m++;if(s[i]==2)w++}}}catch(e){}return{m,w}}
+
+function cardHTML(t,man,id){
+  const s=stat(t.key,t.n),sets=Math.ceil(t.n/PER),p=Math.round(s.m/t.n*100);
+  const body=`<div class="tile">${t.icon}</div><div class="tx"><h2>${t.title}</h2><p class="mm">${bn(t.n)}টি প্রশ্ন · ${bn(sets)}টি সেট</p><div class="bar"><i style="width:${p}%"></i></div><div class="ft"><span>${s.m?bn(s.m)+' / '+bn(t.n)+' অনুশীলিত':'শুরু হয়নি'}</span>${s.w?`<u>✗ ${bn(s.w)}</u>`:''}</div></div>`;
+  if(man) return `<div><div class="card ${t.cls}" style="grid-template-columns:auto 1fr">${body}</div><div class="mg"><button class="btn d" data-del="${esc(id)}">মুছে ফেলুন</button></div></div>`;
+  return `<a class="card ${t.cls}" href="${t.href}">${body}<span class="go" aria-hidden="true">›</span></a>`;
 }
-render();
+function render(){
+  let total=0,html='';
+  TOPICS.forEach(t=>{total+=t.n;html+=cardHTML(t,false)});
+  extra.forEach((r,i)=>{
+    total+=r.n;
+    html+=cardHTML({href:'topic.html?id='+encodeURIComponent(r.id),key:r.key,n:r.n,cls:EXTRA_CLS[i%EXTRA_CLS.length],title:esc(r.title),icon:DOC_ICON},manage,r.id)
+  });
+  $('#list').innerHTML=html;
+  $('#sub').textContent=bn(TOPICS.length+extra.length)+'টি অনুশীলন · '+bn(total)+'টি প্রশ্ন';
+  const mg=$('#mng');mg.hidden=!extra.length;
+  mg.textContent=manage?'মোছা শেষ — ফিরে যান':'যোগ করা টপিক মুছতে চাইলে এখানে চাপুন';
+  if(!extra.length)manage=false;
+}
+async function reload(){try{extra=(await dbAll()||[]).sort((a,b)=>a.added-b.added)}catch(e){extra=[]}render()}
+
+function say(id,text,kind){const e=$(id);e.textContent=text;e.className='msg'+(kind?' '+kind:'')}
+
+/* ---------- HTML ফাইল থেকে টপিক ---------- */
+function parseTopic(html,fname){
+  const m=html.match(/const D=(\[[\s\S]*?\]);\s*\n\s*const N=/);
+  if(!m)throw new Error('এই ফাইলে প্রশ্নের তালিকা (const D=[…]) পাওয়া যায়নি');
+  let D;
+  try{D=JSON.parse(m[1])}catch(e){try{D=(new Function('return '+m[1]))()}catch(e2){throw new Error('প্রশ্নের তালিকা পড়া যায়নি')}}
+  if(!Array.isArray(D)||!D.length||!D.every(Array.isArray))throw new Error('প্রশ্নের তালিকা ফাঁকা বা ভুল ফরম্যাটের');
+  const tm=html.match(/<title>([\s\S]*?)<\/title>/i);
+  let title=(tm?tm[1]:'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
+  if(!title)title=fname.replace(/\.[^.]+$/,'');
+  return{title,n:D.length};
+}
+function hashId(s){let h=5381;for(const c of s)h=((h<<5)+h+c.codePointAt(0))>>>0;return 'u'+h.toString(36)}
+
+async function importFiles(files){
+  let ok=0,bad=[];
+  for(const f of files){
+    try{
+      const text=await f.text();
+      const p=parseTopic(text,f.name);
+      const id=hashId(p.title),key='u_'+id;
+      let cnt=0;
+      const html=text.replace(/localStorage\.(getItem|setItem)\('[^']*'/g,(a,fn)=>{cnt++;return `localStorage.${fn}('${key}'`});
+      if(!cnt)throw new Error('অগ্রগতি সংরক্ষণের অংশ পাওয়া যায়নি');
+      const old=extra.find(r=>r.id===id);
+      if(old&&!confirm('“'+p.title+'” নামে টপিক আগেই আছে। নতুন ফাইল দিয়ে বদলাবেন?\n(আপনার অগ্রগতি থেকে যাবে)'))continue;
+      await dbPut({id,key,title:p.title,n:p.n,html,added:old?old.added:Date.now()});
+      ok++;
+    }catch(e){bad.push(f.name+' — '+(e&&e.message||'পড়া যায়নি'))}
+  }
+  await reload();
+  let t='';
+  if(ok)t+='✓ '+bn(ok)+'টি টপিক যোগ হয়েছে।';
+  if(bad.length)t+=(t?'\n':'')+'✗ যোগ হয়নি:\n'+bad.join('\n');
+  say('#msg-add',t||'কিছু যোগ হয়নি।',bad.length?(ok?'':'er'):'ok');
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+}
+
+/* ---------- ব্যাকআপ ---------- */
+async function makeBackup(){
+  const ls={};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k!==META_KEY)ls[k]=localStorage.getItem(k)}
+  const topics=await dbAll()||[];
+  return JSON.stringify({app:'prostuti',v:1,date:new Date().toISOString(),ls,topics});
+}
+function markBackup(){try{localStorage.setItem(META_KEY,JSON.stringify({last:Date.now()}))}catch(e){}}
+function lastBackupText(){try{const m=JSON.parse(localStorage.getItem(META_KEY)||'{}');if(m.last){const d=new Date(m.last);return ' সর্বশেষ ব্যাকআপ: '+bn(d.getDate())+'/'+bn(d.getMonth()+1)+'/'+bn(d.getFullYear())+'।'}}catch(e){}return ''}
+function showLast(){const t=lastBackupText();if(t&&!$('#msg-bk').textContent)say('#msg-bk',t.trim())}
+async function copyText(t){
+  try{await navigator.clipboard.writeText(t);return true}catch(e){}
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();return ok;
+}
+$('#b-copy').onclick=async()=>{
+  try{
+    const t=await makeBackup();
+    if(await copyText(t)){markBackup();say('#msg-bk','✓ ব্যাকআপ কপি হয়েছে। এবার কোথাও (নোটস, মেসেজ, ইমেইল) পেস্ট করে রাখুন।','ok')}
+    else say('#msg-bk','কপি করা যায়নি। “ফাইলে সেভ করুন” ব্যবহার করুন।','er');
+  }catch(e){say('#msg-bk','ব্যাকআপ নেওয়া যায়নি।','er')}
+};
+$('#b-file').onclick=async()=>{
+  try{
+    const t=await makeBackup(),d=new Date();
+    const name='prostuti-backup-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
+    const file=new File([t],name,{type:'application/json'});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:'আমার প্রস্তুতি ব্যাকআপ'});markBackup();say('#msg-bk','✓ ব্যাকআপ ফাইল তৈরি হয়েছে।','ok');return}
+      catch(e){if(e&&e.name==='AbortError')return}
+    }
+    const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(u),4000);
+    markBackup();say('#msg-bk','✓ ব্যাকআপ ফাইল সেভ হয়েছে (ডাউনলোড ফোল্ডারে দেখুন)।','ok');
+  }catch(e){say('#msg-bk','ফাইল সেভ করা যায়নি। “ব্যাকআপ কপি করুন” ব্যবহার করুন।','er')}
+};
+async function restore(text){
+  let o;
+  try{o=JSON.parse(text.trim())}catch(e){return say('#msg-rs','এটি সঠিক ব্যাকআপ নয়। পুরো লেখাটি কপি করেছেন কি না দেখুন।','er')}
+  if(!o||o.app!=='prostuti'||!o.ls||typeof o.ls!=='object')return say('#msg-rs','এটি “আমার প্রস্তুতি”-র ব্যাকআপ নয়।','er');
+  const topics=Array.isArray(o.topics)?o.topics.filter(r=>r&&r.id&&r.html&&r.key):[];
+  if(!confirm('বর্তমান সব ডেটা মুছে ব্যাকআপের ডেটা বসানো হবে।\n(ব্যাকআপে '+bn(topics.length)+'টি যোগ করা টপিক আছে)\nরিস্টোর করবেন?'))return;
+  try{
+    localStorage.clear();
+    for(const k in o.ls)if(k!==META_KEY&&typeof o.ls[k]==='string')localStorage.setItem(k,o.ls[k]);
+    await dbClear();
+    for(const r of topics)await dbPut(r);
+    $('#r-text').value='';
+    await reload();
+    say('#msg-rs','✓ রিস্টোর সম্পন্ন হয়েছে।','ok');
+  }catch(e){say('#msg-rs','রিস্টোর করা যায়নি।','er')}
+}
+$('#r-paste').onclick=()=>{const t=$('#r-text').value;if(!t.trim())return say('#msg-rs','আগে ব্যাকআপ লেখা পেস্ট করুন।','er');restore(t)};
+$('#r-file').onclick=()=>$('#f-rest').click();
+$('#f-rest').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)restore(await f.text())};
+
+/* ---------- রিসেট ---------- */
+$('#reset').onclick=async()=>{
+  if(!confirm('সব অগ্রগতি, ভুল ও ★ প্রশ্ন এবং যোগ করা সব টপিক স্থায়ীভাবে মুছে যাবে। এগিয়ে যাবেন?'))return;
+  if(!confirm('একদম নিশ্চিত? এটি আর ফেরানো যাবে না।'))return;
+  try{localStorage.clear();await dbClear();extra=[];manage=false;render();['#msg-add','#msg-bk','#msg-rs'].forEach(i=>say(i,''));say('#msg-rs','সব ডেটা মুছে ফেলা হয়েছে।','ok')}
+  catch(e){say('#msg-rs','রিসেট করা যায়নি।','er')}
+};
+
+/* ---------- টপিক যোগ/মোছা ---------- */
+$('#add').onclick=()=>$('#f-add').click();
+$('#f-add').onchange=e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)importFiles(fs)};
+$('#mng').onclick=()=>{manage=!manage;render()};
+$('#list').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-del]');if(!b)return;
+  const r=extra.find(x=>x.id===b.dataset.del);if(!r)return;
+  if(!confirm('“'+r.title+'” টপিক ও এর অগ্রগতি মুছে ফেলবেন?'))return;
+  try{await dbDel(r.id);localStorage.removeItem(r.key)}catch(err){}
+  await reload();say('#msg-add','“'+r.title+'” মুছে ফেলা হয়েছে।');
+});
+
+reload().then(showLast);
 addEventListener('pageshow',render);
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
