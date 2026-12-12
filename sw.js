@@ -1,8 +1,8 @@
 /* আমার প্রস্তুতি — অফলাইন সার্ভিস ওয়ার্কার
    ফাইল বদলালে/যোগ করলে নিচের CACHE নামের সংখ্যা বাড়িয়ে দিন (যেমন v1 → v2)। */
-const CACHE = 'prostuti-v1';
+const CACHE = 'prostuti-v2';
 const FILES = [
-  './', 'index.html', 'vocab.html', 'international.html', 'bangladesh.html', 'idioms.html',
+  './', 'index.html', 'vocab.html', 'international.html', 'bangladesh.html', 'idioms.html', 'topic.html',
   'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'
 ];
 /* পেজগুলোর <link>-এর সাথে হুবহু এক হতে হবে */
