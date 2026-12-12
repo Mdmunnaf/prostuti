@@ -142,10 +142,10 @@ const dbClear=()=>dbDo('readwrite',s=>s.clear());
 let extra=[],manage=false;
 
 /* ---------- অগ্রগতি গণনা ---------- */
-function stat(key,n){let m=0,w=0;try{const x=JSON.parse(localStorage.getItem(key)||'{}'),s=(x&&x.st)||{};for(let i=0;i<n;i++){if(s[i]==1||s[i]==2){m++;if(s[i]==2)w++}}}catch(e){}return{m,w}}
+function stat(key){let m=0,w=0;try{const x=JSON.parse(localStorage.getItem(key)||'{}'),s=(x&&(x.st||x.prog))||{};for(const k in s){if(s[k]==1){m++}else if(s[k]==2){m++;w++}}}catch(e){}return{m,w}}
 
 function cardHTML(t,man,id){
-  const s=stat(t.key,t.n),sets=Math.ceil(t.n/PER),p=Math.round(s.m/t.n*100);
+  const s=stat(t.key),sets=t.sets||Math.ceil(t.n/PER),p=Math.min(100,Math.round(s.m/t.n*100));
   const body=`<div class="tile">${t.icon}</div><div class="tx"><h2>${t.title}</h2><p class="mm">${bn(t.n)}টি প্রশ্ন · ${bn(sets)}টি সেট</p><div class="bar"><i style="width:${p}%"></i></div><div class="ft"><span>${s.m?bn(s.m)+' / '+bn(t.n)+' অনুশীলিত':'শুরু হয়নি'}</span>${s.w?`<u>✗ ${bn(s.w)}</u>`:''}</div></div>`;
   if(man) return `<div><div class="card ${t.cls}" style="grid-template-columns:auto 1fr">${body}</div><div class="mg"><button class="btn d" data-del="${esc(id)}">মুছে ফেলুন</button></div></div>`;
   return `<a class="card ${t.cls}" href="${t.href}">${body}<span class="go" aria-hidden="true">›</span></a>`;
@@ -155,7 +155,7 @@ function render(){
   TOPICS.forEach(t=>{total+=t.n;html+=cardHTML(t,false)});
   extra.forEach((r,i)=>{
     total+=r.n;
-    html+=cardHTML({href:'topic.html?id='+encodeURIComponent(r.id),key:r.key,n:r.n,cls:EXTRA_CLS[i%EXTRA_CLS.length],title:esc(r.title),icon:DOC_ICON},manage,r.id)
+    html+=cardHTML({href:'topic.html?id='+encodeURIComponent(r.id),key:r.key,n:r.n,sets:r.sets,cls:EXTRA_CLS[i%EXTRA_CLS.length],title:esc(r.title),icon:DOC_ICON},manage,r.id)
   });
   $('#list').innerHTML=html;
   $('#sub').textContent=bn(TOPICS.length+extra.length)+'টি অনুশীলন · '+bn(total)+'টি প্রশ্ন';
@@ -168,16 +168,40 @@ async function reload(){try{extra=(await dbAll()||[]).sort((a,b)=>a.added-b.adde
 function say(id,text,kind){const e=$(id);e.textContent=text;e.className='msg'+(kind?' '+kind:'')}
 
 /* ---------- HTML ফাইল থেকে টপিক ---------- */
+function readArray(html){
+  const i=html.search(/\b(?:const|let|var)\s+D\s*=\s*\[/);
+  if(i<0)return null;
+  let j=html.indexOf('[',i),depth=0,str=null,esc=false,k=j;
+  for(;k<html.length;k++){
+    const c=html[k];
+    if(str){if(esc)esc=false;else if(c==='\\')esc=true;else if(c===str)str=null;continue}
+    if(c==='"'||c==="'"||c==='`'){str=c;continue}
+    if(c==='[')depth++;
+    else if(c===']'){depth--;if(!depth){k++;break}}
+  }
+  if(depth)return null;
+  const txt=html.slice(j,k);
+  try{return JSON.parse(txt)}catch(e){try{return (new Function('return '+txt))()}catch(e2){return null}}
+}
 function parseTopic(html,fname){
-  const m=html.match(/const D=(\[[\s\S]*?\]);\s*\n\s*const N=/);
-  if(!m)throw new Error('এই ফাইলে প্রশ্নের তালিকা (const D=[…]) পাওয়া যায়নি');
-  let D;
-  try{D=JSON.parse(m[1])}catch(e){try{D=(new Function('return '+m[1]))()}catch(e2){throw new Error('প্রশ্নের তালিকা পড়া যায়নি')}}
-  if(!Array.isArray(D)||!D.length||!D.every(Array.isArray))throw new Error('প্রশ্নের তালিকা ফাঁকা বা ভুল ফরম্যাটের');
+  const D=readArray(html);
+  if(!D)throw new Error('এই ফাইলে প্রশ্নের তালিকা (const D=[…]) পাওয়া যায়নি');
+  if(!Array.isArray(D)||!D.length)throw new Error('প্রশ্নের তালিকা ফাঁকা');
+  let n,sets=0;
+  if(D.every(Array.isArray)){n=D.length;sets=Math.ceil(n/PER)}
+  else if(D.every(x=>x&&Array.isArray(x.qs))){n=D.reduce((a,x)=>a+x.qs.length,0);sets=D.length}
+  else{n=D.length;sets=Math.ceil(n/PER)}
   const tm=html.match(/<title>([\s\S]*?)<\/title>/i);
   let title=(tm?tm[1]:'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
   if(!title)title=fname.replace(/\.[^.]+$/,'');
-  return{title,n:D.length};
+  return{title,n,sets};
+}
+/* ফাইলের ভেতরের localStorage কী নতুন একটি কী দিয়ে বদলানো, যাতে এক টপিকের অগ্রগতি অন্যটির সাথে না মেশে */
+function rekey(html,key){
+  let cnt=0;
+  html=html.replace(/localStorage\.(getItem|setItem|removeItem)\('[^']*'/g,(a,fn)=>{cnt++;return `localStorage.${fn}('${key}'`});
+  html=html.replace(/\b(const|let|var)(\s+[\w$]*KEY[\w$]*\s*=\s*)(['"])[^'"]*\3/gi,(a,d,mid,q)=>{cnt++;return `${d}${mid}'${key}'`});
+  return cnt?html:null;
 }
 function hashId(s){let h=5381;for(const c of s)h=((h<<5)+h+c.codePointAt(0))>>>0;return 'u'+h.toString(36)}
 
@@ -188,12 +212,11 @@ async function importFiles(files){
       const text=await f.text();
       const p=parseTopic(text,f.name);
       const id=hashId(p.title),key='u_'+id;
-      let cnt=0;
-      const html=text.replace(/localStorage\.(getItem|setItem)\('[^']*'/g,(a,fn)=>{cnt++;return `localStorage.${fn}('${key}'`});
-      if(!cnt)throw new Error('অগ্রগতি সংরক্ষণের অংশ পাওয়া যায়নি');
+      const html=rekey(text,key);
+      if(!html)throw new Error('অগ্রগতি সংরক্ষণের অংশ পাওয়া যায়নি');
       const old=extra.find(r=>r.id===id);
       if(old&&!confirm('“'+p.title+'” নামে টপিক আগেই আছে। নতুন ফাইল দিয়ে বদলাবেন?\n(আপনার অগ্রগতি থেকে যাবে)'))continue;
-      await dbPut({id,key,title:p.title,n:p.n,html,added:old?old.added:Date.now()});
+      await dbPut({id,key,title:p.title,n:p.n,sets:p.sets,html,added:old?old.added:Date.now()});
       ok++;
     }catch(e){bad.push(f.name+' — '+(e&&e.message||'পড়া যায়নি'))}
   }
@@ -232,6 +255,17 @@ $('#b-file').onclick=async()=>{
     const t=await makeBackup(),d=new Date();
     const name='prostuti-backup-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
     const file=new File([t],name,{type:'application/json'});
+    /* অ্যাপের ভেতরে (Capacitor): ফাইল তৈরি করে ফোনের শেয়ার মেনু খোলা — Drive, WhatsApp বা Files-এ সেভ করা যায় */
+    const CP=window.Capacitor&&window.Capacitor.Plugins;
+    if(CP&&CP.Filesystem&&CP.Share){
+      try{
+        const w=await CP.Filesystem.writeFile({path:name,data:t,directory:'CACHE',encoding:'utf8'});
+        await CP.Share.share({title:'আমার প্রস্তুতি ব্যাকআপ',url:w.uri,dialogTitle:'ব্যাকআপ ফাইল কোথায় রাখবেন?'});
+        markBackup();say('#msg-bk','✓ ব্যাকআপ ফাইল তৈরি হয়েছে। শেয়ার মেনু থেকে Drive/ফাইলস/WhatsApp-এ রেখে দিন।','ok');return;
+      }catch(e){
+        if(e&&/cancel/i.test(String(e.message||e)))return;
+      }
+    }
     if(navigator.canShare&&navigator.canShare({files:[file]})){
       try{await navigator.share({files:[file],title:'আমার প্রস্তুতি ব্যাকআপ'});markBackup();say('#msg-bk','✓ ব্যাকআপ ফাইল তৈরি হয়েছে।','ok');return}
       catch(e){if(e&&e.name==='AbortError')return}
